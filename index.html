@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FZ VTC Normandie — Chauffeur privé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --marine-900:#0F2438;
+    --marine-700:#1B3A52;
+    --marine-500:#2E5372;
+    --teal-600:#2C5F5D;
+    --sand-100:#EFE6D3;
+    --sand-50:#F8F5EE;
+    --paper:#FBF9F4;
+    --brass-500:#B08D57;
+    --brass-600:#93733F;
+    --ink:#16201F;
+    --line: rgba(15,36,56,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    color:var(--marine-900);
+    line-height:1.15;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--brass-600);
+  }
+  a{color:inherit;}
+  img{display:block; max-width:100%;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 32px;}
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,249,244,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:76px;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-size:1.3rem;
+    font-weight:600;
+    color:var(--marine-900);
+    letter-spacing:0.01em;
+  }
+  .logo span{color:var(--brass-500);}
+  .navlinks{display:flex; gap:32px; font-size:0.92rem;}
+  .navlinks a{text-decoration:none; color:var(--marine-700);}
+  .nav-cta{
+    background:var(--marine-900); color:var(--sand-50);
+    padding:10px 20px; border-radius:2px;
+    font-size:0.88rem; text-decoration:none;
+    border:1px solid var(--marine-900);
+  }
+  @media(max-width:760px){ .navlinks{display:none;} }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    min-height:88vh;
+    display:flex; align-items:flex-end;
+    background:
+      linear-gradient(180deg, rgba(15,36,56,0.15) 0%, rgba(15,36,56,0.72) 88%),
+      url('https://images.unsplash.com/photo-1531250552633-528fe896fdd4?fm=jpg&q=80&w=1800&auto=format&fit=crop') center/cover no-repeat;
+    color:var(--sand-50);
+  }
+  .hero-inner{ padding:120px 0 100px; }
+  .hero .eyebrow{color:var(--sand-100); opacity:0.85;}
+  .hero h1{
+    color:var(--sand-50);
+    font-size:clamp(2.4rem, 5.4vw, 4.1rem);
+    max-width:780px;
+    margin:14px 0 22px;
+  }
+  .hero p{
+    max-width:520px;
+    color:var(--sand-100);
+    font-size:1.05rem;
+    margin-bottom:34px;
+  }
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 26px;
+    font-size:0.92rem; font-weight:500;
+    text-decoration:none;
+    border-radius:2px;
+    border:1px solid transparent;
+    cursor:pointer;
+  }
+  .btn-brass{ background:var(--brass-500); color:var(--marine-900); }
+  .btn-outline{ background:transparent; color:var(--sand-50); border-color:rgba(251,249,244,0.5); }
+
+  /* TIDE DIVIDER — signature element */
+  .tide{ display:block; width:100%; height:56px; }
+
+  /* SERVICES */
+  .services{ background:var(--marine-900); color:var(--sand-50); padding:80px 0 90px; }
+  .services .eyebrow{color:var(--brass-500);}
+  .services h2{ color:var(--sand-50); font-size:2rem; margin:10px 0 44px; max-width:560px; }
+  .svc-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:rgba(251,249,244,0.16);
+    border:1px solid rgba(251,249,244,0.16);
+  }
+  .svc-card{ background:var(--marine-900); padding:30px 26px; }
+  .svc-num{ font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--brass-500); }
+  .svc-card h3{ color:var(--sand-50); font-size:1.08rem; margin:16px 0 10px; }
+  .svc-card p{ font-size:0.9rem; color:var(--sand-100); opacity:0.85; }
+  @media(max-width:860px){ .svc-grid{grid-template-columns:repeat(2,1fr);} }
+  @media(max-width:520px){ .svc-grid{grid-template-columns:1fr;} }
+
+  /* GALLERY */
+  .gallery{ padding:90px 0; }
+  .gallery h2{ font-size:2rem; margin:10px 0 8px; }
+  .gallery > .wrap > p{ color:var(--marine-700); max-width:560px; margin-bottom:40px; }
+  .gal-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    grid-template-rows: 240px 240px;
+    gap:14px;
+  }
+  .gal-item{ position:relative; overflow:hidden; border-radius:2px; }
+  .gal-item:nth-child(1){ grid-row:1 / 3; }
+  .gal-item img{ width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+  .gal-item:hover img{ transform:scale(1.05); }
+  .gal-cap{
+    position:absolute; left:0; bottom:0; right:0;
+    padding:16px 18px;
+    background:linear-gradient(0deg, rgba(15,36,56,0.85), transparent);
+    color:var(--sand-50); font-size:0.85rem; font-family:'IBM Plex Mono', monospace;
+  }
+  @media(max-width:760px){
+    .gal-grid{ grid-template-columns:1fr 1fr; grid-template-rows:180px 180px 180px; }
+    .gal-item:nth-child(1){ grid-row:auto; grid-column:1 / 3; height:220px; }
+  }
+
+  /* BOOKING */
+  .booking{ background:var(--sand-100); padding:90px 0; }
+  .booking-grid{ display:grid; grid-template-columns:1.2fr 0.9fr; gap:48px; }
+  .booking h2{ font-size:2rem; margin:10px 0 14px; }
+  .booking > .wrap > p{ display:none; }
+  .form-card{
+    background:var(--paper); border:1px solid var(--line); border-radius:2px; padding:36px;
+  }
+  .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+  .field{ display:flex; flex-direction:column; gap:6px; }
+  .field label{ font-size:0.82rem; color:var(--marine-700); font-weight:500; }
+  .field input, .field select, .field textarea{
+    font-family:'Inter', sans-serif;
+    padding:11px 12px;
+    border:1px solid var(--line);
+    border-radius:2px;
+    font-size:0.94rem;
+    background:#fff;
+    color:var(--ink);
+  }
+  .field textarea{ resize:vertical; min-height:80px; }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:2px solid var(--marine-500); outline-offset:1px;
+  }
+  .form-actions{ display:flex; gap:14px; margin-top:22px; flex-wrap:wrap; }
+  .btn-marine{ background:var(--marine-900); color:var(--sand-50); border:none; }
+  .btn-whatsapp{ background:#25D366; color:#0b2b16; border:none; }
+  .btn:focus-visible{ outline:2px solid var(--marine-900); outline-offset:2px; }
+  .form-note{ font-size:0.8rem; color:var(--marine-700); margin-top:14px; opacity:0.8; }
+
+  .side-card{
+    background:var(--marine-900); color:var(--sand-50);
+    border-radius:2px; padding:36px; height:fit-content;
+  }
+  .side-card .eyebrow{ color:var(--brass-500); }
+  .side-card h3{ color:var(--sand-50); font-size:1.4rem; margin:12px 0 14px; }
+  .side-card p{ color:var(--sand-100); font-size:0.92rem; margin-bottom:26px; }
+  .contact-line{ display:flex; align-items:baseline; gap:10px; padding:12px 0; border-top:1px solid rgba(251,249,244,0.16); font-family:'IBM Plex Mono', monospace; font-size:0.86rem; }
+  .contact-line:first-of-type{ border-top:none; }
+  .contact-line span{ color:var(--brass-500); }
+
+  /* FOOTER */
+  footer{ background:var(--marine-900); color:var(--sand-100); padding:50px 0 36px; }
+  footer .wrap{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  footer .logo{ color:var(--sand-50); font-size:1.1rem; }
+  footer p{ font-size:0.82rem; opacity:0.75; }
+
+  @media(max-width:860px){
+    .booking-grid{ grid-template-columns:1fr; }
+    .field-row{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">FZ VTC <span>Normandie</span></div>
+    <div class="navlinks">
+      <a href="#services">Services</a>
+      <a href="#galerie">La région</a>
+      <a href="#reservation">Réservation</a>
+    </div>
+    <a href="#reservation" class="nav-cta">Réserver</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Chauffeur privé — Normandie</p>
+    <h1>Votre chauffeur VTC entre falaises, marées et abbayes</h1>
+    <p>Trajets aéroport, gare, longue distance ou mise à disposition. Un service ponctuel, discret et confortable, partout en Normandie.</p>
+    <div class="hero-ctas">
+      <a href="#reservation" class="btn btn-brass">Faire une demande</a>
+      <a href="#services" class="btn btn-outline">Voir les services</a>
+    </div>
+  </div>
+</section>
+
+<svg class="tide" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,30 C150,5 250,55 400,30 C550,5 650,55 800,30 C950,5 1050,55 1200,30 L1200,60 L0,60 Z" fill="#0F2438"/>
+</svg>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <p class="eyebrow">Ce que je propose</p>
+    <h2>Un service taillé pour chaque trajet</h2>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="svc-num">01</div>
+        <h3>Aéroport & gare</h3>
+        <p>Prise en charge ponctuelle, suivi des vols et des trains, bagages inclus.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">02</div>
+        <h3>Longue distance</h3>
+        <p>Trajets inter-villes en Normandie ou vers Paris, en toute tranquillité.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">03</div>
+        <h3>Mise à disposition</h3>
+        <p>Chauffeur réservé à l'heure ou à la journée, pour vos rendez-vous ou visites.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">04</div>
+        <h3>Événements</h3>
+        <p>Mariages, sorties professionnelles ou soirées, avec un accueil soigné.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="galerie">
+  <div class="wrap">
+    <p class="eyebrow">La région</p>
+    <h2>Rouler en Normandie</h2>
+    <p>Entre baies, falaises et villages côtiers, chaque trajet traverse un peu de cette histoire.</p>
+    <div class="gal-grid">
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1531250552633-528fe896fdd4?fm=jpg&q=80&w=1200&auto=format&fit=crop" alt="Le Mont-Saint-Michel au coucher du soleil">
+        <div class="gal-cap">Le Mont-Saint-Michel</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1668090492885-1d647172b124?fm=jpg&q=80&w=900&auto=format&fit=crop" alt="Falaises et littoral normand">
+        <div class="gal-cap">Falaises du littoral</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1565943636626-3d6964826744?fm=jpg&q=80&w=900&auto=format&fit=crop" alt="Cabines de plage colorées en Normandie">
+        <div class="gal-cap">Cabines de la côte</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1687599428919-d5e1d7872226?fm=jpg&q=80&w=900&auto=format&fit=crop" alt="Formation rocheuse sur une plage normande">
+        <div class="gal-cap">Bord de mer</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1652382710956-e8bbb682b3bc?fm=jpg&q=80&w=900&auto=format&fit=crop" alt="Vagues sur la côte normande">
+        <div class="gal-cap">La Manche</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="reservation">
+  <div class="wrap">
+    <p class="eyebrow">Réservation</p>
+    <h2>Demande de trajet</h2>
+    <div class="booking-grid">
+      <form class="form-card" id="booking-form">
+        <div class="field-row">
+          <div class="field">
+            <label for="nom">Nom complet</label>
+            <input type="text" id="nom" name="nom" required placeholder="Votre nom">
+          </div>
+          <div class="field">
+            <label for="tel">Téléphone</label>
+            <input type="tel" id="tel" name="tel" required placeholder="06 12 34 56 78">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+          <div class="field">
+            <label for="heure">Heure</label>
+            <input type="time" id="heure" name="heure" required>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="depart">Point de départ</label>
+            <input type="text" id="depart" name="depart" required placeholder="Adresse ou lieu de départ">
+          </div>
+          <div class="field">
+            <label for="arrivee">Point d'arrivée</label>
+            <input type="text" id="arrivee" name="arrivee" required placeholder="Adresse ou destination">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="passagers">Passagers</label>
+            <input type="number" id="passagers" name="passagers" min="1" max="8" value="1">
+          </div>
+          <div class="field">
+            <label for="service">Type de service</label>
+            <select id="service" name="service">
+              <option>Aéroport / Gare</option>
+              <option>Longue distance</option>
+              <option>Mise à disposition</option>
+              <option>Événement</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="message">Message (optionnel)</label>
+          <textarea id="message" name="message" placeholder="Précisions utiles : bagages, vol, arrêts..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-marine" id="send-email">Envoyer par email</button>
+          <button type="button" class="btn btn-whatsapp" id="send-whatsapp">Envoyer sur WhatsApp</button>
+        </div>
+        <p class="form-note">Vous choisissez le canal qui vous convient. La demande n'est pas confirmée automatiquement : je reviens vers vous rapidement.</p>
+      </form>
+
+      <aside class="side-card">
+        <p class="eyebrow">Contact direct</p>
+        <h3>Une question avant de réserver ?</h3>
+        <p>Écrivez-moi directement, je réponds généralement dans l'heure.</p>
+        <div class="contact-line"><span>Tél.</span> +33 6 00 00 00 00</div>
+        <div class="contact-line"><span>Email</span> contact@fz-vtc-normandie.fr</div>
+        <div class="contact-line"><span>Zone</span> Normandie & Paris</div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">FZ VTC <span style="color:#B08D57">Normandie</span></div>
+    <p>&copy; 2026 FZ VTC Normandie — Chauffeur privé</p>
+  </div>
+</footer>
+
+<script>
+  const WHATSAPP_NUMBER = "33600000000";
+  const EMAIL_ADDRESS = "contact@fz-vtc-normandie.fr";
+
+  function buildMessage(){
+    const f = document.getElementById('booking-form');
+    const d = new FormData(f);
+    const lines = [
+      "Nouvelle demande de trajet — FZ VTC Normandie",
+      "",
+      "Nom : " + (d.get('nom') || ''),
+      "Téléphone : " + (d.get('tel') || ''),
+      "Date : " + (d.get('date') || ''),
+      "Heure : " + (d.get('heure') || ''),
+      "Départ : " + (d.get('depart') || ''),
+      "Arrivée : " + (d.get('arrivee') || ''),
+      "Passagers : " + (d.get('passagers') || ''),
+      "Service : " + (d.get('service') || ''),
+      "Message : " + (d.get('message') || '(aucun)')
+    ];
+    return lines.join("\n");
+  }
+
+  function checkRequired(){
+    const f = document.getElementById('booking-form');
+    if(!f.checkValidity()){
+      f.reportValidity();
+      return false;
+    }
+    return true;
+  }
+
+  document.getElementById('send-email').addEventListener('click', function(){
+    if(!checkRequired()) return;
+    const body = encodeURIComponent(buildMessage());
+    const subject = encodeURIComponent("Demande de trajet VTC");
+    window.location.href = "mailto:" + EMAIL_ADDRESS + "?subject=" + subject + "&body=" + body;
+  });
+
+  document.getElementById('send-whatsapp').addEventListener('click', function(){
+    if(!checkRequired()) return;
+    const text = encodeURIComponent(buildMessage());
+    window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + text, "_blank");
+  });
+</script>
+
+</body>
+</html>
